@@ -1,4 +1,3 @@
-// src/main/java/ede/hse/sd/MainApplication.java
 package ede.hse.sd;
 
 import ede.hse.sd.application.ApplicationService;
@@ -10,7 +9,7 @@ public class MainApplication {
         ApplicationContext context = new AnnotationConfigApplicationContext(AppConfig.class);
 
         ApplicationService applicationService = context.getBean(ApplicationService.class);
-        
+
         applicationService.run();
     }
 }

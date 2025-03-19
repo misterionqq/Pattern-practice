@@ -3,6 +3,10 @@ package ede.hse.sd;
 import ede.hse.sd.application.ApplicationService;
 import ede.hse.sd.application.ConsoleInputService;
 import ede.hse.sd.application.ConsoleOutputService;
+import ede.hse.sd.application.action.ImportExportAction;
+import ede.hse.sd.export.CsvDataVisitor;
+import ede.hse.sd.export.JsonDataVisitor;
+import ede.hse.sd.export.YamlDataVisitor;
 import ede.hse.sd.facade.FinanceFacade;
 import ede.hse.sd.service.BankAccountService;
 import ede.hse.sd.service.CategoryService;
@@ -46,7 +50,22 @@ public class AppConfig {
     }
 
     @Bean
-    public ApplicationService applicationService(FinanceFacade financeFacade, ConsoleInputService inputService, ConsoleOutputService outputService) {
-        return new ApplicationService(financeFacade, inputService, outputService); //Внедряем зависимости
+    public CsvDataVisitor csvDataVisitor() {
+        return new CsvDataVisitor();
+    }
+
+    @Bean
+    public JsonDataVisitor jsonDataVisitor() {
+        return new JsonDataVisitor();
+    }
+
+    @Bean
+    public YamlDataVisitor yamlDataVisitor() {
+        return new YamlDataVisitor();
+    }
+
+    @Bean
+    public ApplicationService applicationService(FinanceFacade financeFacade, ConsoleInputService inputService, ConsoleOutputService outputService, ImportExportAction importExportAction) {
+        return new ApplicationService(financeFacade, inputService, outputService, importExportAction); //Внедряем зависимости
     }
 }

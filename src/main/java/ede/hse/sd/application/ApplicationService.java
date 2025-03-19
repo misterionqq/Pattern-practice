@@ -12,7 +12,7 @@ public class ApplicationService {
     private final Map<Integer, BaseAction> actions;
 
     public ApplicationService(FinanceFacade financeFacade, ConsoleInputService inputService,
-                              ConsoleOutputService outputService) {
+                              ConsoleOutputService outputService, ImportExportAction importExportAction) {
         this.financeFacade = financeFacade;
         this.inputService = inputService;
         this.outputService = outputService;
@@ -32,6 +32,7 @@ public class ApplicationService {
         actions.put(11, new UpdateOperationAction(financeFacade, inputService, outputService));
         actions.put(12, new DeleteOperationAction(financeFacade, inputService, outputService));
         actions.put(13, new AnalyticsAction(financeFacade, inputService, outputService));
+        actions.put(14, importExportAction);
     }
 
     public void run() {

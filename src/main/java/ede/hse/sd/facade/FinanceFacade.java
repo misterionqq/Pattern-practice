@@ -11,10 +11,20 @@ import ede.hse.sd.service.OperationService;
 import ede.hse.sd.analytics.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import ede.hse.sd.bank.BankAccount;
+import ede.hse.sd.category.Category;
+import ede.hse.sd.dto.BankAccountDto;
+import ede.hse.sd.dto.CategoryDto;
+import ede.hse.sd.dto.DataDto;
+import ede.hse.sd.dto.OperationDto;
+import ede.hse.sd.export.DataVisitor;
+import ede.hse.sd.operation.Operation;
+
+import java.util.List;
+import java.util.stream.Collectors;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.List;
 import java.util.NoSuchElementException;
 
 @Service
@@ -108,5 +118,47 @@ public class FinanceFacade {
     public String performAnalysis(AnalyticsStrategy strategy, LocalDate from, LocalDate to) {
         List<Operation> operations = getAllOperations();
         return strategy.analyze(operations, from, to);
+    }
+
+    // Методы для экспорта и импорта данных
+    public void exportData(DataVisitor visitor, String filePath) {
+        List<BankAccountDto> bankAccountDtos = getAllBankAccounts().stream()
+                .map(account -> new BankAccountDto(account.getId(), account.getName(), account.getBalance()))
+                .collect(Collectors.toList());
+
+        List<CategoryDto> categoryDtos = getAllCategories().stream()
+                .map(category -> new CategoryDto(category.getId(), category.getType(), category.getName()))
+                .collect(Collectors.toList());
+
+        List<OperationDto> operationDtos = getAllOperations().stream()
+                .map(operation -> new OperationDto(operation.getId(), operation.getType(), operation.getBankAccountId(),
+                        operation.getAmount(), operation.getDate(), operation.getDescription(), operation.getCategoryId()))
+                .collect(Collectors.toList());
+
+        DataDto dataDto = new DataDto(bankAccountDtos, categoryDtos, operationDtos);
+
+        visitor.visit(dataDto, filePath);
+    }
+
+    public List<BankAccountDto> importBankAccounts(List<BankAccountDto> bankAccountDtos){
+        for (BankAccountDto bankAccountDto : bankAccountDtos){
+            bankAccountService.createAccount(bankAccountDto.id, bankAccountDto.name, bankAccountDto.balance);
+        }
+        return bankAccountDtos;
+    }
+
+    public List<CategoryDto> importCategories(List<CategoryDto> categoryDtos){
+        for (CategoryDto categoryDto : categoryDtos){
+            categoryService.createCategory(categoryDto.id, categoryDto.type, categoryDto.name);
+        }
+        return categoryDtos;
+    }
+
+    public List<OperationDto> importOperations(List<OperationDto> operationDtos){
+        for (OperationDto operationDto : operationDtos){
+            operationService.createOperation(operationDto.id, operationDto.type, operationDto.bankAccountId,
+                    operationDto.amount, operationDto.date, operationDto.description, operationDto.categoryId);
+        }
+        return operationDtos;
     }
 }
