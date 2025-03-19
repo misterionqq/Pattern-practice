@@ -1,0 +1,112 @@
+package ede.hse.sd.facade;
+
+import ede.hse.sd.bank.BankAccount;
+import ede.hse.sd.category.Category;
+import ede.hse.sd.category.CategoryType;
+import ede.hse.sd.operation.Operation;
+import ede.hse.sd.operation.OperationType;
+import ede.hse.sd.service.BankAccountService;
+import ede.hse.sd.service.CategoryService;
+import ede.hse.sd.service.OperationService;
+import ede.hse.sd.analytics.*;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.NoSuchElementException;
+
+@Service
+public class FinanceFacade {
+    private final BankAccountService bankAccountService;
+    private final CategoryService categoryService;
+    private final OperationService operationService;
+
+    @Autowired
+    public FinanceFacade(BankAccountService bankAccountService, CategoryService categoryService, OperationService operationService) {
+        this.bankAccountService = bankAccountService;
+        this.categoryService = categoryService;
+        this.operationService = operationService;
+    }
+
+    // Методы для работы с BankAccount
+    public BankAccount createBankAccount(String id, String name, double initialBalance) {
+        return bankAccountService.createAccount(id, name, initialBalance);
+    }
+
+    public BankAccount getBankAccount(String id) throws NoSuchElementException{
+        return bankAccountService.getAccount(id);
+    }
+
+    public List<BankAccount> getAllBankAccounts() {
+        return bankAccountService.getAllAccounts();
+    }
+
+    public BankAccount updateBankAccount(String id, String newName, Double newBalance) throws NoSuchElementException{
+        return bankAccountService.updateAccount(id, newName, newBalance);
+    }
+
+    public void deleteBankAccount(String id) throws NoSuchElementException{
+        bankAccountService.deleteAccount(id);
+    }
+
+    // Методы для работы с Category
+    public Category createCategory(String id, CategoryType type, String name) {
+        return categoryService.createCategory(id, type, name);
+    }
+
+    public Category getCategory(String id) throws NoSuchElementException{
+        return categoryService.getCategory(id);
+    }
+
+    public List<Category> getAllCategories(){
+        return categoryService.getAllCategories();
+    }
+
+    public Category updateCategory(String id, String newName) throws NoSuchElementException{
+        return categoryService.updateCategory(id, newName);
+    }
+
+    public void deleteCategory(String id) throws NoSuchElementException {
+        categoryService.deleteCategory(id);
+    }
+
+    // Методы для работы с Operation
+    public Operation createOperation(String id, OperationType type, String bankAccountId,
+                                     double amount, LocalDate date, String description, String categoryId)
+            throws NoSuchElementException{
+        return operationService.createOperation(id, type, bankAccountId, amount, date, description, categoryId);
+    }
+
+    public Operation getOperation(String id) throws NoSuchElementException{
+        return operationService.getOperation(id);
+    }
+    public List<Operation> getAllOperations() {
+        return operationService.getAllOperations();
+    }
+
+    public Operation updateOperation(String id, Double newAmount, String newDescription) throws NoSuchElementException{
+        return operationService.updateOperation(id, newAmount, newDescription);
+    }
+
+    public void deleteOperation(String id) throws NoSuchElementException{
+        operationService.deleteOperation(id);
+    }
+
+    // Начальные данные (тестовые)
+    public void createInitialData() {
+        createCategory("cat1", CategoryType.EXPENSE, "Food");
+        createCategory("cat2", CategoryType.EXPENSE, "Transport");
+        createCategory("cat3", CategoryType.INCOME, "Salary");
+
+        createBankAccount("acc1", "Main Account", 1000.0);
+        createBankAccount("acc2", "Savings Account", 5000.0);
+    }
+
+
+    public String performAnalysis(AnalyticsStrategy strategy, LocalDate from, LocalDate to) {
+        List<Operation> operations = getAllOperations();
+        return strategy.analyze(operations, from, to);
+    }
+}
