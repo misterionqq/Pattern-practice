@@ -1,45 +1,150 @@
-**Edit a file, create a new file, and clone from Bitbucket in under 2 minutes**
+# Отчет по большому домашнему заданию №1 "ВШЭ-банк"
 
-When you're done, you can delete the content in this README and update the file with details for others getting started with your repository.
+## 1. Общая идея решения
 
-*We recommend that you open this README in another tab as you perform the tasks below. You can [watch our video](https://youtu.be/0ocf7u76WSo) for a full demo of all the steps in this tutorial. Open the video in a new tab to avoid leaving Bitbucket.*
+Проект представляет собой консольное приложение для управления личными финансами.  Реализованы основные требования к функциональности, а именно:
 
----
+*   **Создание, чтение, обновление и удаление (CRUD) банковских счетов.**
+*   **CRUD категорий расходов/доходов.**
+*   **CRUD операций (расходов/доходов), привязанных к счетам и категориям.**
+*   **Аналитика:**
+    *   Расчет разницы доходов и расходов за период.
+    *   Группировка доходов и расходов по категориям.
+    *   Подсчет количества операций (доходов и расходов) за период.
+*   **Импорт и экспорт данных:**
+    *   Экспорт в форматы CSV, JSON, YAML.
+    *   Импорт из форматов CSV, JSON, YAML.
 
-## Edit a file
+Применены принципы SOLID, GRASP и ряд паттернов проектирования GoF. Используется Spring Framework для внедрения зависимостей (Dependency Injection).
 
-You’ll start by editing this README file to learn how to edit a file in Bitbucket.
+## 2. Принципы SOLID и GRASP
 
-1. Click **Source** on the left side.
-2. Click the README.md link from the list of files.
-3. Click the **Edit** button.
-4. Delete the following text: *Delete this line to make a change to the README from Bitbucket.*
-5. After making your change, click **Commit** and then **Commit** again in the dialog. The commit page will open and you’ll see the change you just made.
-6. Go back to the **Source** page.
+### SOLID
 
----
+1.  **Single Responsibility Principle (SRP):**  Каждый класс имеет одну четко определенную ответственность.
+    *   `BankAccountService`:  Управление банковскими счетами.
+    *   `CategoryService`: Управление категориями.
+    *   `OperationService`: Управление операциями.
+    *   `ConsoleInputService`:  Ввод данных с консоли.
+    *   `ConsoleOutputService`: Вывод данных на консоль.
+    *   `DataVisitor` (и реализации): Экспорт данных в различные форматы.
+    *   `Importer` (и реализации): Импорт данных.
+    *   `Action` (и реализации): Обработка действий пользователя.
+    *   `AnalyticsStrategy` (и реализации): Выполнение аналитических расчетов.
 
-## Create a file
 
-Next, you’ll add a new file to this repository.
+2.  **Open/Closed Principle (OCP):**  Классы открыты для расширения, но закрыты для модификации.
+    *   `AnalyticsStrategy`:  Можно добавлять новые виды аналитики, создавая новые классы, реализующие этот интерфейс, не изменяя существующий код.
+    *   `DataVisitor`: Можно добавлять новые форматы экспорта, создавая новые классы, реализующие этот интерфейс.
+    *   `DataImporter`: Можно добавить новые форматы импорта, создавая новые классы, наследующиеся от `DataImporter`.
+    *   `BaseAction`: Можно добавлять новые действия, создавая новые классы, наследующиеся от `BaseAction`.
 
-1. Click the **New file** button at the top of the **Source** page.
-2. Give the file a filename of **contributors.txt**.
-3. Enter your name in the empty file space.
-4. Click **Commit** and then **Commit** again in the dialog.
-5. Go back to the **Source** page.
 
-Before you move on, go ahead and explore the repository. You've already seen the **Source** page, but check out the **Commits**, **Branches**, and **Settings** pages.
+3.  **Liskov Substitution Principle (LSP):**  Объекты базовых классов могут быть заменены объектами производных классов без изменения корректности программы.
+    *   `AnalyticsStrategy`: Любая реализация `AnalyticsStrategy` может быть использована в `FinanceFacade.performAnalysis()`.
+    *   `DataVisitor`: Любая реализация `DataVisitor` может быть использована в `FinanceFacade.exportData()`.
+    *   `DataImporter`: Любая реализация `DataImporter` может быть вызвана в `ImportExportAction`.
+    *   `BaseAction`: Любой наследник `BaseAction` может быть использован в `ApplicationService`.
 
----
 
-## Clone a repository
+4.  **Interface Segregation Principle (ISP):**  Много специализированных интерфейсов лучше, чем один универсальный.
+    *   Вместо одного большого интерфейса для всех сервисов, используются отдельные интерфейсы (`AnalyticsStrategy`, `DataVisitor`, `FinanceFacadeInterface`), каждый из которых отвечает за свою область.
 
-Use these steps to clone from SourceTree, our client for using the repository command-line free. Cloning allows you to work on your files locally. If you don't yet have SourceTree, [download and install first](https://www.sourcetreeapp.com/). If you prefer to clone from the command line, see [Clone a repository](https://confluence.atlassian.com/x/4whODQ).
 
-1. You’ll see the clone button under the **Source** heading. Click that button.
-2. Now click **Check out in SourceTree**. You may need to create a SourceTree account or log in.
-3. When you see the **Clone New** dialog in SourceTree, update the destination path and name if you’d like to and then click **Clone**.
-4. Open the directory you just created to see your repository’s files.
+5.  **Dependency Inversion Principle (DIP):**  Модули верхних уровней не зависят от модулей нижних уровней.  Оба типа модулей зависят от абстракций.
+    *   `ApplicationService` зависит от интерфейса `FinanceFacadeInterface`, а не от конкретной реализации (`FinanceFacade` или `FinanceFacadeProxy`).
+    *  Используется Spring Framework для внедрения зависимостей (DI).
 
-Now that you're more familiar with your Bitbucket repository, go ahead and add a new file locally. You can [push your change back to Bitbucket with SourceTree](https://confluence.atlassian.com/x/iqyBMg), or you can [add, commit,](https://confluence.atlassian.com/x/8QhODQ) and [push from the command line](https://confluence.atlassian.com/x/NQ0zDQ).
+### GRASP
+
+1. **Low Coupling:**  Стремление к слабой связанности между разными классами.
+    *   Использование интерфейсов (`FinanceFacadeInterface`, `AnalyticsStrategy`, `DataVisitor`) уменьшает связанность между классами.
+    *    Фасад (`FinanceFacade`) скрывает детали реализации сервисов от `ApplicationService`.
+
+
+2. **High Cohesion:**  Классы должны иметь высокую степень связности внутри, то есть методы и поля класса должны быть тесно связаны друг с другом и выполнять одну общую задачу.
+    *   `BankAccountService` занимается *только* банковскими счетами.
+    *   `ConsoleInputService` занимается *только* вводом данных.
+
+## 3. Паттерны GoF
+
+1.  **Фасад (Facade):** Структурный.
+    *   `FinanceFacade` и `FinanceFacadeInterface`.
+    *   Упрощает взаимодействие с системой, предоставляя единую точку входа для работы со счетами, категориями и операциями.
+    *   Снижает связанность между `ApplicationService` и сервисами (`BankAccountService`, `CategoryService`, `OperationService`).
+
+
+2.  **Стратегия (Strategy):** Поведенческий.
+    *   `AnalyticsStrategy`, `BalanceDifferenceStrategy`, `CategoryGroupingStrategy`, `OperationsCountStrategy`.
+    *   Позволяет выбирать алгоритм аналитики во время выполнения.
+    *   Делает систему более гибкой и расширяемой.
+
+
+3.  **Посетитель (Visitor):** Поведенческий.
+    *   `DataVisitor`, `CsvDataVisitor`, `JsonDataVisitor`, `YamlDataVisitor`.
+    *   Позволяет добавлять новые операции экспорта данных без изменения классов самих данных.
+
+
+4.  **Прокси (Proxy):** Структурный.
+    *   `FinanceFacadeProxy`.
+    *   Добавляет кэширование для списка операций, оптимизируя производительность.
+
+
+5.  **Команда (Command):** Поведенческий.
+    *   `BaseAction` и его наследники (`CreateBankAccountAction`, `UpdateOperationAction` и т.д.).
+    *   Инкапсулирует каждое действие пользователя как объект.
+    *  Позволяет легко добавлять новые команды/действия.
+
+
+6.  **Шаблонный метод (Template Method):** Поведенческий.
+    *   `DataImporter`, `CsvImporter`, `JsonImporter`, `YamlImporter`.
+    *   Определяет скелет алгоритма импорта данных, позволяя подклассам переопределять отдельные шаги.
+    *    Уменьшает дублирование кода.
+
+
+7.   **Фабрика (Factory):** Порождающий.
+     * Методы `create*` в классах `*Service`.
+     * Инкапсулирует создание объектов.
+     * Вообще это не "Фабричный метод" в строгом смысле GoF, но он выполняет схожую функцию в моей реализации.
+
+## 4. Инструкции по запуску
+
+### Предварительные требования
+
+*   Java Development Kit (JDK) 17 или выше
+*   Maven
+
+### Сборка проекта
+
+0.  **Если используется IDE (предпочтительно):**
+
+    Если вы используете IDE, вы можете запустить `MainApplication.java` напрямую (так проще).
+
+
+1.  **Соберите приложение (используя Maven):**
+
+    ```bash
+    mvn clean install
+    ```
+
+2.  **Запустите приложение:**
+
+Если вы используете MacOS/Linux:
+
+```bash
+    mvn exec:java -Dexec.mainClass="edu.hse.sd.MainApplication"
+```
+
+Если Windows:
+
+```bash
+    mvn exec:java "-Dexec.mainClass=edu.hse.sd.MainApplication"
+```
+
+4. **Взаимодействие с приложением:**
+    * После запуска приложения в консоли появится меню с доступными действиями.
+    * Следуйте инструкциям на экране, вводя номера действий и необходимые данные.
+    * При импорте и экспорте данных указывайте полные пути к файлам.
+
+5. **Остановка:**
+    * Введите `0` в главном меню для выхода из приложения.

@@ -42,7 +42,7 @@ public class ApplicationService {
     }
 
     public void run() {
-        financeFacade.createInitialData();
+        //financeFacade.createInitialData();
         while (true) {
             outputService.printMenu();
             int choice = inputService.readInt("");
