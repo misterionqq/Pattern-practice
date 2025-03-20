@@ -4,7 +4,7 @@ import ede.hse.sd.application.BaseAction;
 import ede.hse.sd.application.ConsoleInputService;
 import ede.hse.sd.application.ConsoleOutputService;
 import ede.hse.sd.bank.BankAccount;
-import ede.hse.sd.facade.FinanceFacade;
+import ede.hse.sd.facade.FinanceFacadeInterface;
 import ede.hse.sd.operation.Operation;
 import ede.hse.sd.operation.OperationType;
 
@@ -20,7 +20,7 @@ public class CreateOperationAction extends BaseAction{
     private LocalDate date;
     private String description;
     private String categoryId;
-    public CreateOperationAction(FinanceFacade financeFacade, ConsoleInputService inputService, ConsoleOutputService outputService) {
+    public CreateOperationAction(FinanceFacadeInterface financeFacade, ConsoleInputService inputService, ConsoleOutputService outputService) {
         super(financeFacade, inputService, outputService);
     }
 

@@ -4,21 +4,26 @@ import ede.hse.sd.facade.FinanceFacade;
 import java.util.HashMap;
 import java.util.Map;
 import ede.hse.sd.application.action.*;
+import ede.hse.sd.facade.FinanceFacadeInterface;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
+@Service
 public class ApplicationService {
-    private final FinanceFacade financeFacade;
+
+    private final FinanceFacadeInterface financeFacade;
     private final ConsoleInputService inputService;
     private final ConsoleOutputService outputService;
     private final Map<Integer, BaseAction> actions;
 
-    public ApplicationService(FinanceFacade financeFacade, ConsoleInputService inputService,
-                              ConsoleOutputService outputService, ImportExportAction importExportAction) {
+    @Autowired
+    public ApplicationService(FinanceFacadeInterface financeFacade, ConsoleInputService inputService,
+                              ConsoleOutputService outputService, ImportExportAction importExportAction) { //Добавил ImportExport
         this.financeFacade = financeFacade;
         this.inputService = inputService;
         this.outputService = outputService;
 
-
-        actions = new HashMap<>(); // Я сделал хэшмапу, как Вы и говорили :)
+        actions = new HashMap<>(); // Я сделал Хэш-мапу вместо Switch-case, как Вы и говорили :)
         actions.put(1, new CreateBankAccountAction(financeFacade, inputService, outputService));
         actions.put(2, new ListBankAccountsAction(financeFacade, inputService, outputService));
         actions.put(3, new UpdateBankAccountAction(financeFacade, inputService, outputService));
@@ -33,6 +38,7 @@ public class ApplicationService {
         actions.put(12, new DeleteOperationAction(financeFacade, inputService, outputService));
         actions.put(13, new AnalyticsAction(financeFacade, inputService, outputService));
         actions.put(14, importExportAction);
+
     }
 
     public void run() {
@@ -47,8 +53,7 @@ public class ApplicationService {
             } else if (choice == 0) {
                 outputService.printMessage("Exiting...");
                 return;
-            }
-            else {
+            } else {
                 outputService.printMessage("Invalid choice. Please try again.");
             }
         }

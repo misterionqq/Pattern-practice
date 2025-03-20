@@ -4,13 +4,13 @@ import ede.hse.sd.application.BaseAction;
 import ede.hse.sd.application.ConsoleInputService;
 import ede.hse.sd.application.ConsoleOutputService;
 import ede.hse.sd.bank.BankAccount;
-import ede.hse.sd.facade.FinanceFacade;
+import ede.hse.sd.facade.FinanceFacadeInterface;
 
 import java.util.List;
 
 public class ListBankAccountsAction extends BaseAction{
     private List<BankAccount> accounts;
-    public ListBankAccountsAction(FinanceFacade financeFacade, ConsoleInputService inputService, ConsoleOutputService outputService) {
+    public ListBankAccountsAction(FinanceFacadeInterface financeFacade, ConsoleInputService inputService, ConsoleOutputService outputService) {
         super(financeFacade, inputService, outputService);
     }
 

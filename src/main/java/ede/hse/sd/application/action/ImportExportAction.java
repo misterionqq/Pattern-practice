@@ -18,7 +18,7 @@ import ede.hse.sd.dto.OperationDto;
 import ede.hse.sd.export.CsvDataVisitor;
 import ede.hse.sd.export.JsonDataVisitor;
 import ede.hse.sd.export.YamlDataVisitor;
-import ede.hse.sd.facade.FinanceFacade;
+import ede.hse.sd.facade.FinanceFacadeInterface;
 import ede.hse.sd.operation.OperationType;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -38,7 +38,7 @@ public class ImportExportAction extends BaseAction {
     private final YamlDataVisitor yamlDataVisitor;
 
     @Autowired
-    public ImportExportAction(FinanceFacade financeFacade, ConsoleInputService inputService,
+    public ImportExportAction(FinanceFacadeInterface financeFacade, ConsoleInputService inputService,
                               ConsoleOutputService outputService, CsvDataVisitor csvDataVisitor,
                               JsonDataVisitor jsonDataVisitor, YamlDataVisitor yamlDataVisitor) {
         super(financeFacade, inputService, outputService);

@@ -4,7 +4,7 @@ import ede.hse.sd.application.BaseAction;
 import ede.hse.sd.application.ConsoleInputService;
 import ede.hse.sd.application.ConsoleOutputService;
 import ede.hse.sd.bank.BankAccount;
-import ede.hse.sd.facade.FinanceFacade;
+import ede.hse.sd.facade.FinanceFacadeInterface;
 import ede.hse.sd.category.Category;
 
 import java.util.List;
@@ -12,7 +12,7 @@ import java.util.List;
 public class ListCategoriesAction extends BaseAction{
     private List<Category> categories;
 
-    public ListCategoriesAction(FinanceFacade financeFacade, ConsoleInputService inputService, ConsoleOutputService outputService) {
+    public ListCategoriesAction(FinanceFacadeInterface financeFacade, ConsoleInputService inputService, ConsoleOutputService outputService) {
         super(financeFacade, inputService, outputService);
     }
 

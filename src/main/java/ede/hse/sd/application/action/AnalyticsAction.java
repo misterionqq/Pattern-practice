@@ -4,7 +4,7 @@ import ede.hse.sd.application.BaseAction;
 import ede.hse.sd.application.ConsoleInputService;
 import ede.hse.sd.application.ConsoleOutputService;
 import ede.hse.sd.bank.BankAccount;
-import ede.hse.sd.facade.FinanceFacade;
+import ede.hse.sd.facade.FinanceFacadeInterface;
 import ede.hse.sd.analytics.BalanceDifferenceStrategy;
 import ede.hse.sd.analytics.CategoryGroupingStrategy;
 import ede.hse.sd.analytics.OperationsCountStrategy;
@@ -14,7 +14,7 @@ import java.time.format.DateTimeParseException;
 
 public class AnalyticsAction extends BaseAction {
 
-    public AnalyticsAction(FinanceFacade financeFacade, ConsoleInputService inputService, ConsoleOutputService outputService) {
+    public AnalyticsAction(FinanceFacadeInterface financeFacade, ConsoleInputService inputService, ConsoleOutputService outputService) {
         super(financeFacade, inputService, outputService);
     }
 

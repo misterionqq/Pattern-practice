@@ -1,14 +1,14 @@
 package ede.hse.sd.application;
 
-import ede.hse.sd.facade.FinanceFacade;
+import ede.hse.sd.facade.FinanceFacadeInterface;
 
 public abstract class BaseAction {
 
-    protected final FinanceFacade financeFacade;
+    protected final FinanceFacadeInterface financeFacade;
     protected final ConsoleInputService inputService;
     protected final ConsoleOutputService outputService;
 
-    protected BaseAction(FinanceFacade financeFacade, ConsoleInputService inputService, ConsoleOutputService outputService) {
+    protected BaseAction(FinanceFacadeInterface financeFacade, ConsoleInputService inputService, ConsoleOutputService outputService) {
         this.financeFacade = financeFacade;
         this.inputService = inputService;
         this.outputService = outputService;

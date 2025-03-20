@@ -4,7 +4,7 @@ import ede.hse.sd.application.BaseAction;
 import ede.hse.sd.application.ConsoleInputService;
 import ede.hse.sd.application.ConsoleOutputService;
 import ede.hse.sd.bank.BankAccount;
-import ede.hse.sd.facade.FinanceFacade;
+import ede.hse.sd.facade.FinanceFacadeInterface;
 
 import ede.hse.sd.operation.Operation;
 import java.util.NoSuchElementException;
@@ -14,7 +14,7 @@ public class UpdateOperationAction extends BaseAction{
     private Operation operation;
     private Double newAmount;
     private String newDescription;
-    public UpdateOperationAction(FinanceFacade financeFacade, ConsoleInputService inputService, ConsoleOutputService outputService) {
+    public UpdateOperationAction(FinanceFacadeInterface financeFacade, ConsoleInputService inputService, ConsoleOutputService outputService) {
         super(financeFacade, inputService, outputService);
     }
 
