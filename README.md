@@ -132,13 +132,13 @@
 Если вы используете MacOS/Linux:
 
 ```bash
-    mvn exec:java -Dexec.mainClass="edu.hse.sd.MainApplication"
+    mvn exec:java -Dexec.mainClass="ede.hse.sd.MainApplication"
 ```
 
 Если Windows:
 
 ```bash
-    mvn exec:java "-Dexec.mainClass=edu.hse.sd.MainApplication"
+    mvn exec:java "-Dexec.mainClass=ede.hse.sd.MainApplication"
 ```
 
 4. **Взаимодействие с приложением:**
