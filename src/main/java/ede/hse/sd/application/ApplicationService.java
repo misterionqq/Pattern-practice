@@ -46,7 +46,7 @@ public class ApplicationService {
         while (true) {
             outputService.printMenu();
             int choice = inputService.readInt("");
-
+            System.out.println();
             BaseAction action = actions.get(choice);
             if (action != null) {
                 action.execute();

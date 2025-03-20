@@ -1,4 +1,3 @@
-// src/main/java/ede/hse/sd/service/CategoryService.java
 package ede.hse.sd.service;
 
 import ede.hse.sd.category.Category;
@@ -40,7 +39,7 @@ public class CategoryService {
     }
 
     public void deleteCategory(String id) {
-        Category category = getCategory(id); // Reuse getCategory for consistency
+        Category category = getCategory(id);
         categories.remove(category);
     }
 }

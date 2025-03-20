@@ -30,7 +30,6 @@ public class OperationService {
         Operation operation = new Operation(id, type, bankAccountId, amount, date, description, categoryId);
         operations.add(operation);
 
-        // Update account balance
         if (type == OperationType.INCOME) {
             account.setBalance(account.getBalance() + amount);
         } else {
@@ -54,7 +53,6 @@ public class OperationService {
     public Operation updateOperation(String id, Double newAmount, String newDescription) {
         Operation operation = getOperation(id);
 
-        //Reverse old operation's effect
         BankAccount oldAccount = bankAccountService.getAccount(operation.getBankAccountId());
         if (operation.getType() == OperationType.INCOME) {
             oldAccount.setBalance(oldAccount.getBalance() - operation.getAmount());
@@ -62,7 +60,6 @@ public class OperationService {
             oldAccount.setBalance(oldAccount.getBalance() + operation.getAmount());
         }
 
-        // Apply updates, handling nulls carefully.
         if (newAmount != null) {
             operation.setAmount(newAmount);
         }
@@ -70,9 +67,7 @@ public class OperationService {
             operation.setDescription(newDescription);
         }
 
-
-        //Apply new operation's effect
-        BankAccount newAccount = bankAccountService.getAccount(operation.getBankAccountId()); //Could be same
+        BankAccount newAccount = bankAccountService.getAccount(operation.getBankAccountId());
         if (operation.getType() == OperationType.INCOME) {
             newAccount.setBalance(newAccount.getBalance() + operation.getAmount());
         } else {
@@ -82,9 +77,8 @@ public class OperationService {
     }
 
     public void deleteOperation(String id) {
-        Operation operation = getOperation(id); // Reuse getOperation
+        Operation operation = getOperation(id);
 
-        //Reverse old operation's effect
         BankAccount oldAccount = bankAccountService.getAccount(operation.getBankAccountId());
         if (operation.getType() == OperationType.INCOME) {
             oldAccount.setBalance(oldAccount.getBalance() - operation.getAmount());

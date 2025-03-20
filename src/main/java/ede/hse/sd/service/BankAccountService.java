@@ -26,12 +26,12 @@ public class BankAccountService {
     }
 
     public List<BankAccount> getAllAccounts() {
-        return new ArrayList<>(accounts); // Return a copy to prevent external modification
+        return new ArrayList<>(accounts);
     }
 
 
     public BankAccount updateAccount(String id, String newName, Double newBalance) {
-        BankAccount account = getAccount(id); // Reuse getAccount for consistency and error handling
+        BankAccount account = getAccount(id);
         if (newName != null && !newName.isBlank()) {
             account.setName(newName);
         }
@@ -43,7 +43,7 @@ public class BankAccountService {
     }
 
     public void deleteAccount(String id) {
-        BankAccount account = getAccount(id); // Reuse getAccount for consistency
+        BankAccount account = getAccount(id);
         accounts.remove(account);
     }
 }
